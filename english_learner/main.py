@@ -123,7 +123,7 @@ def run_chatbot_session(db: DatabaseManager):
     if not topic:
         topic = "general English conversation"
 
-    bot = Chatbot()
+    bot = Chatbot(db)
     session = bot.start_session(topic)
     print(f"\nRozmawiasz z chatbotem na temat: '{topic}'")
     print("Wpisz 'quit' lub 'koniec', aby zakończyć.\n")
@@ -142,12 +142,13 @@ def run_chatbot_session(db: DatabaseManager):
 
 def show_stats(manager: FlashcardManager):
     stats = manager.get_stats()
+    by_diff = stats.get("by_difficulty", {})
     print("\n=== Statystyki ===")
-    print(f"  Wszystkich fiszek:    {stats['total']}")
+    print(f"  Wszystkich fiszek:    {stats['total_cards']}")
     print(f"  Do powtórki dziś:     {stats['due_today']}")
-    print(f"  Łatwe:                {stats['easy']}")
-    print(f"  Średnie:              {stats['medium']}")
-    print(f"  Trudne:               {stats['hard']}")
+    print(f"  Łatwe:                {by_diff.get('easy', 0)}")
+    print(f"  Średnie:              {by_diff.get('medium', 0)}")
+    print(f"  Trudne:               {by_diff.get('hard', 0)}")
 
 
 def main():
